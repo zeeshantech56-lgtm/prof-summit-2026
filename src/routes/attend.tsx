@@ -131,11 +131,11 @@ function AttendPage() {
 
   useEffect(() => {
     if (tab === "certificate" && attendee && certCanvasRef.current) {
-      drawCertificate(certCanvasRef.current, attendee.name, attendee.id);
+      drawCertificate(certCanvasRef.current, attendee.name);
     }
   }, [tab, attendee]);
 
-  function drawCertificate(canvas: HTMLCanvasElement, name: string, id: string) {
+  function drawCertificate(canvas: HTMLCanvasElement, name: string) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     canvas.width = 1600;
@@ -228,18 +228,10 @@ function AttendPage() {
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
     ctx.font = "500 18px sans-serif";
-    ctx.fillText("Registration ID:", 250, 850);
-    ctx.fillStyle = "#ffeb3b";
-    ctx.font = "700 22px monospace";
-    ctx.fillText(id, 250, 885);
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-    ctx.font = "500 18px sans-serif";
-    ctx.fillText("Date of Issue:", 800, 850);
+    ctx.fillText("Date of Issue:", 250, 850);
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 20px sans-serif";
-    ctx.fillText("20 December 2026", 800, 885);
+    ctx.fillText("20 December 2026", 250, 885);
 
     ctx.textAlign = "right";
     ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
