@@ -169,7 +169,21 @@ function AttendPage() {
     ctx.font = "500 16px sans-serif";
     ctx.fillText("ALUMNI ASSOCIATION OF TAIBA COLLEGE, INDORE", 800, 185);
 
-    // Draw Official Summit Logo on Certificate
+    // Draw Official BOON Welfare Foundation Logo on top-left
+    try {
+      const boonLogoImg = new Image();
+      boonLogoImg.crossOrigin = "anonymous";
+      boonLogoImg.src = "/boon-logo-white.png";
+      boonLogoImg.onload = () => {
+        if (ctx) {
+          ctx.drawImage(boonLogoImg, 135, 104, 243, 108);
+        }
+      };
+    } catch {
+      // Graceful fallback
+    }
+
+    // Draw Official Summit Logo on top-right
     try {
       const logoImg = new Image();
       logoImg.crossOrigin = "anonymous";
