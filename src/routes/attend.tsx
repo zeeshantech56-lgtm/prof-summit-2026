@@ -234,26 +234,45 @@ function AttendPage() {
     ctx.strokeStyle = "rgba(255, 235, 59, 0.4)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(250, 780);
-    ctx.lineTo(1350, 780);
+    ctx.moveTo(250, 760);
+    ctx.lineTo(1350, 760);
     ctx.stroke();
+
+    // Draw Official BOON Welfare Foundation Stamp above Authorized Signatory
+    try {
+      const stampImg = new Image();
+      stampImg.crossOrigin = "anonymous";
+      stampImg.src = "/boon-stamp.png";
+      stampImg.onload = () => {
+        if (ctx) {
+          ctx.save();
+          ctx.globalAlpha = 0.92;
+          ctx.translate(1205, 818);
+          ctx.rotate(-0.10);
+          ctx.drawImage(stampImg, -84, -84, 168, 168);
+          ctx.restore();
+        }
+      };
+    } catch {
+      // Graceful fallback
+    }
 
     // Signatures & Metadata
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
     ctx.font = "500 18px sans-serif";
-    ctx.fillText("Date of Issue:", 250, 850);
+    ctx.fillText("Date of Issue:", 250, 922);
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 20px sans-serif";
-    ctx.fillText("20 December 2026", 250, 885);
+    ctx.fillText("20 December 2026", 250, 957);
 
     ctx.textAlign = "right";
     ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
     ctx.font = "500 18px sans-serif";
-    ctx.fillText("Authorized Signatory", 1350, 850);
+    ctx.fillText("Authorized Signatory", 1350, 922);
     ctx.fillStyle = "#ffeb3b";
     ctx.font = "700 20px sans-serif";
-    ctx.fillText("The BOON Welfare Foundation", 1350, 885);
+    ctx.fillText("The BOON Welfare Foundation", 1350, 957);
   }
 
   function downloadCertificatePNG() {
