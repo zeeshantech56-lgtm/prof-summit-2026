@@ -230,15 +230,54 @@ function AttendPage() {
       680,
     );
 
-    // Footer divider line
-    ctx.strokeStyle = "rgba(255, 235, 59, 0.4)";
-    ctx.lineWidth = 1;
+    // Footer divider line (subtle faded gold rule)
+    const divGrad = ctx.createLinearGradient(220, 738, 1380, 738);
+    divGrad.addColorStop(0, "rgba(255, 235, 59, 0)");
+    divGrad.addColorStop(0.2, "rgba(255, 235, 59, 0.35)");
+    divGrad.addColorStop(0.5, "rgba(255, 235, 59, 0.5)");
+    divGrad.addColorStop(0.8, "rgba(255, 235, 59, 0.35)");
+    divGrad.addColorStop(1, "rgba(255, 235, 59, 0)");
+    ctx.strokeStyle = divGrad;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(250, 760);
-    ctx.lineTo(1350, 760);
+    ctx.moveTo(220, 738);
+    ctx.lineTo(1380, 738);
     ctx.stroke();
 
-    // Draw Official BOON Welfare Foundation Stamp above Authorized Signatory
+    // Left column (center x = 390): Date of Issue
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 24px sans-serif";
+    ctx.fillText("20 December 2026", 390, 886);
+
+    ctx.strokeStyle = "rgba(255, 235, 59, 0.45)";
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(240, 916);
+    ctx.lineTo(540, 916);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.font = "500 18px sans-serif";
+    ctx.fillText("Date of Issue", 390, 948);
+
+    // Right column (center x = 1210): Official Gold Stamp + Authorized Signatory
+    ctx.strokeStyle = "rgba(255, 235, 59, 0.45)";
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(1060, 916);
+    ctx.lineTo(1360, 916);
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.font = "500 18px sans-serif";
+    ctx.fillText("Authorized Signatory", 1210, 948);
+    ctx.fillStyle = "#ffeb3b";
+    ctx.font = "700 20px sans-serif";
+    ctx.fillText("The BOON Welfare Foundation", 1210, 980);
+
+    // Draw Official BOON Welfare Foundation Gold Seal centered above Authorized Signatory
     try {
       const stampImg = new Image();
       stampImg.crossOrigin = "anonymous";
@@ -246,33 +285,14 @@ function AttendPage() {
       stampImg.onload = () => {
         if (ctx) {
           ctx.save();
-          ctx.globalAlpha = 0.92;
-          ctx.translate(1205, 818);
-          ctx.rotate(-0.10);
-          ctx.drawImage(stampImg, -84, -84, 168, 168);
+          ctx.globalAlpha = 0.94;
+          ctx.drawImage(stampImg, 1210 - 74, 830 - 74, 148, 148);
           ctx.restore();
         }
       };
     } catch {
       // Graceful fallback
     }
-
-    // Signatures & Metadata
-    ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-    ctx.font = "500 18px sans-serif";
-    ctx.fillText("Date of Issue:", 250, 922);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "700 20px sans-serif";
-    ctx.fillText("20 December 2026", 250, 957);
-
-    ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-    ctx.font = "500 18px sans-serif";
-    ctx.fillText("Authorized Signatory", 1350, 922);
-    ctx.fillStyle = "#ffeb3b";
-    ctx.font = "700 20px sans-serif";
-    ctx.fillText("The BOON Welfare Foundation", 1350, 957);
   }
 
   function downloadCertificatePNG() {
